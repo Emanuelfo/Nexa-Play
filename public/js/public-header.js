@@ -14,8 +14,8 @@
 
   header.innerHTML = `
     <div class="nx-nav-wrap">
-      <a class="nx-brand" href="${root}index.html" aria-label="Nexa Quest — página inicial">
-        <img src="${root}assets/imagens/logo-escura-quest.svg" width="64" height="54" alt="Nexa Quest">
+      <a class="nx-brand" href="${root}index.html" aria-label="Nexa Play — página inicial">
+        <img src="${root}assets/imagens/logo-escura.svg" width="64" height="54" alt="Nexa Play">
       </a>
       <nav class="nx-nav" aria-label="Principal">${links}</nav>
       <a class="nx-nav-access" href="${root}paginas/inicio.html">Acessar plataforma</a>

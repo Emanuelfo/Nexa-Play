@@ -760,8 +760,8 @@ function renderHeader() {
   host.className = 'site-header';
   host.innerHTML = `<div class="wrap"><a class="brand" href="${home}" aria-label="Nexa Quest — início"><img src="${r}assets/imagens/logo-escura-quest.svg" alt="Nexa Play" width="157" height="84"></a>
   <nav class="nav" id="nav" aria-label="Principal">${user
-    ? link(home, 'Início', 'inicio') + link(perfil + '#missoes', 'Missões', 'missoes') + link(perfil + '#desafios', 'Desafios', 'desafios') + link(perfil, 'Meu Perfil', 'perfil')
-    : link(home, 'Início', 'inicio') + link(r + 'paginas/sobre-nexa-play.html', 'Sobre', 'sobre') + link(r + 'paginas/login.html', 'Login', 'login')}</nav>
+      ? link(home, 'Início', 'inicio') + link(perfil + '#missoes', 'Missões', 'missoes') + link(perfil + '#desafios', 'Desafios', 'desafios') + link(perfil, 'Meu Perfil', 'perfil')
+      : link(home, 'Início', 'inicio') + link(r + 'paginas/sobre-nexa-play.html', 'Sobre', 'sobre') + link(r + 'paginas/login.html', 'Login', 'login')}</nav>
   <div class="user-area">${user
       ? `<button class="user-btn" id="user-btn" aria-haspopup="true" aria-expanded="false" aria-label="Menu de ${user.nome_usuario}">${inicial}</button><div class="user-menu" id="user-menu"><a href="${r}paginas/inicio.html">Meu início</a><a href="${perfil}">Meu perfil</a><button type="button" id="logout">Sair</button></div>`
       : `<a class="user-btn" href="${r}paginas/login.html" aria-label="Entrar" title="Entrar">${inicial}</a>`}
@@ -799,11 +799,11 @@ function renderFooter() {
   const r = NP.root(), logged = !!NP.currentUser();
   host.className = 'site-footer';
   host.innerHTML = `<div class="shell pf">
-  <div class="pf-brand"><a href="${r}index.html" aria-label="Nexa Quest — página inicial"><img src="${r}assets/imagens/logo-branca-quest.svg" alt="Nexa Quest" width="88" height="68"></a><p>Uma criação da Nexa Play.</p></div>
-  <div><h3>Nexa Quest</h3><ul><li><a href="${r}index.html">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
+  <div class="pf-brand"><a href="${r}index.html" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Uma criação da Nexa Play.</p></div>
+  <div><h3>Nexa Play</h3><ul><li><a href="${r}index.html">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
   <div><h3>Sua conta</h3><ul>${logged
-    ? `<li><a href="${r}paginas/inicio.html">Ir para a plataforma</a></li>`
-    : `<li><a href="${r}paginas/criar-conta.html">Criar conta</a></li><li><a href="${r}paginas/login.html">Entrar</a></li>`}</ul></div>
+      ? `<li><a href="${r}paginas/inicio.html">Ir para a plataforma</a></li>`
+      : `<li><a href="${r}paginas/criar-conta.html">Criar conta</a></li><li><a href="${r}paginas/login.html">Entrar</a></li>`}</ul></div>
 </div>`;
 }
 
@@ -832,7 +832,8 @@ function initContact() {
     let r;
     try {
       r = await NP.api('/mensagens', { method: 'POST', body: { nome: f.nome.value.trim(), email: f.email.value.trim(), assunto: f.assunto.value.trim(), msg: f.msg.value.trim() } });
-    } catch { r = { ok: false, data: {} };
+    } catch {
+      r = { ok: false, data: {} };
     } finally {
       sending = false; btn.disabled = false; btn.textContent = label; f.removeAttribute('aria-busy');
     }
@@ -3140,7 +3141,7 @@ function renderProjectDetails(project) {
   const relation = $('[data-project-relation]');
   relation.textContent = project.sou_proprietario ? 'Você é responsável por este projeto.'
     : project.participacao?.status === 'aceito' ? 'Você participa desta equipe.'
-    : project.participacao?.status === 'pendente' ? (project.participacao.origem === 'convite' ? 'Você recebeu um convite para esta equipe.' : 'Solicitação enviada. Aguarde a resposta do responsável.') : '';
+      : project.participacao?.status === 'pendente' ? (project.participacao.origem === 'convite' ? 'Você recebeu um convite para esta equipe.' : 'Solicitação enviada. Aguarde a resposta do responsável.') : '';
   $('[data-project-category]').textContent = project.categoria;
   $('[data-project-visibility]').textContent = project.visibilidade === 'publico' ? 'Público' : 'Privado';
   $('[data-project-type]').textContent = project.tipo === 'equipe' ? 'Projeto em equipe' : 'Projeto individual';
