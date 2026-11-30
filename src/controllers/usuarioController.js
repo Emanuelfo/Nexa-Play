@@ -5,6 +5,7 @@ const { setSession, clearSession } = require("../services/session");
 const { where, fn, col } = require("sequelize");
 const Usuario = require("../models/Usuario");
 const { ehEmail } = require("../utils/validacao");
+const logErro = require("../utils/logErro");
 
 // Dados do usuário que podem ir para o navegador (nunca a senha)
 function dadosPublicos(u) {
@@ -24,6 +25,7 @@ function gerarToken(usuario, lembrar) {
 }
 
 async function cadastrar(req, res) {
+  let operation = "validate_registration";
   try {
     const { nome_completo, nome_usuario, email, senha } = req.body;
 
@@ -43,9 +45,11 @@ async function cadastrar(req, res) {
       return res.status(400).json({ mensagem: "A senha deve ter ao menos 6 caracteres e no máximo 72 bytes." });
     }
 
+    operation = "check_email";
     if (await Usuario.findOne({ attributes: ["id"], where: where(fn("lower", fn("trim", col("email"))), emailNorm) })) {
       return res.status(409).json({ campo: "email", mensagem: "Já existe uma conta com esse e-mail." });
     }
+    operation = "check_username";
     if (await Usuario.findOne({
       attributes: ["id"],
       where: where(fn("lower", col("nome_usuario")), nomeUsuario),
@@ -53,15 +57,23 @@ async function cadastrar(req, res) {
       return res.status(409).json({ campo: "nome_usuario", mensagem: "Esse nome de usuário já está em uso." });
     }
 
+    operation = "create_user";
     const usuario = await Usuario.create({
       nome_usuario: nomeUsuario,
       nome_exibicao: nomeExibicao,
       email: emailNorm,
       senha: await bcrypt.hash(senha, 10),
-    }, { returning: ["id", "nome_usuario", "email", "pontos"] });
+    }, {
+      // O modelo também contém metadados opcionais de perfil. Seus defaults
+      // (ex.: habilidades = []) não fazem parte deste INSERT de autenticação.
+      // Pontos, biografia e privacidade usam os defaults já definidos no banco.
+      fields: ["nome_usuario", "nome_exibicao", "email", "senha"],
+      returning: ["id", "nome_usuario", "email", "pontos"],
+    });
 
     // O cadastro sempre abre uma sessão temporária (cookie de sessão, JWT de 8 h). Manter a sessão por
     // 30 dias é uma escolha feita apenas na tela de login ("Lembrar de mim"), nunca implícita.
+    operation = "issue_session";
     setSession(req, res, gerarToken(usuario, false), false);
     res.status(201).json({ usuario: dadosPublicos(usuario) });
   } catch (erro) {
@@ -70,11 +82,7 @@ async function cadastrar(req, res) {
       const campo = fields.includes("email") ? "email" : fields.includes("nome_usuario") ? "nome_usuario" : undefined;
       return res.status(409).json({ campo, mensagem: "O e-mail ou nome de usuário já está em uso." });
     }
-    console.error(JSON.stringify({
-      event: "registration_error",
-      request_id: req.requestId,
-      error: erro.original?.code || erro.parent?.code || erro.name,
-    }));
+    logErro("registration_error", req, erro, { operation, table: "usuarios" });
     res.status(500).json({ mensagem: "Não foi possível cadastrar o usuário." });
   }
 }
@@ -89,11 +97,7 @@ async function me(req, res) {
     }
     res.json(dadosPublicos(usuario));
   } catch (erro) {
-    console.error(JSON.stringify({
-      event: "current_user_error",
-      request_id: req.requestId,
-      error: erro.original?.code || erro.parent?.code || erro.name,
-    }));
+    logErro("current_user_error", req, erro, { operation: "find_current_user", table: "usuarios" });
     res.status(500).json({ mensagem: "Não foi possível buscar o usuário." });
   }
 }

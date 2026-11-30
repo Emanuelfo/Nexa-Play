@@ -281,3 +281,41 @@ A edição do perfil aceita até 12 habilidades de 40 caracteres e portfólio HT
 Criação e edição de projetos aceitam resumo opcional (240 caracteres), como contribuir (1.500) e etapa opcional. Categorias antigas continuam válidas; filtros das novas áreas incluem Programação em Sistemas, Arte e design em Design, Música em Multimídia e Jogos em Jogos Digitais. Disponibilidade significa que um projeto público de equipe aceita solicitações, conforme o controle de participação existente.
 
 O servidor de QA pode usar dados inteiramente fictícios: `SOCIAL_FIXTURES=1` com `tests/e2e/mock-server.mjs`. O servidor de produção nunca importa essas fixtures. Testes específicos: `node --test tests/social-colaboracao.test.js tests/projetos-acesso.test.js`. Evidências de navegador: `artifacts/social/`.
+
+## Correção do cadastro — SQLSTATE 42703 (30/11/2026)
+
+O commit `44e956b` (27/11) adicionou `area`, `habilidades` e `portfolio_url` ao modelo `Usuario`. `habilidades` tem `defaultValue: []`; por isso, o `Usuario.create` do cadastro passou a incluí-la no INSERT mesmo sem recebê-la do formulário. Em bancos sem a migração de colaboração, o PostgreSQL rejeita esse INSERT com `column "habilidades" of relation "usuarios" does not exist` (`42703`). `area` e `portfolio_url`, sem defaults no modelo, não causam esse INSERT específico. A alteração `c6cb900` tornou leituras sociais compatíveis com esses bancos, mas não corrigiu o INSERT do cadastro. As consultas de duplicidade, login e `/api/me` já selecionam explicitamente seus campos e não dependem desses metadados.
+
+O cadastro agora usa `fields` para gravar somente `nome_usuario`, `nome_exibicao`, `email` e `senha`, além dos timestamps gerenciados pelo Sequelize. Pontos, biografia e preferências continuam usando os defaults do banco. O modelo completo é mantido para a edição de perfil; erros reais continuam retornando HTTP 500, sem retries que escondam incompatibilidades. A opção `fields` é documentada na [API oficial do Sequelize](https://sequelize.org/api/v6/class/src/model.js~model).
+
+Para alinhar o modelo de perfil ao banco, execute no SQL Editor do **projeto usado pelo Render** o arquivo `db/migrations/20261130_cadastro_usuarios.sql`:
+
+```sql
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+ALTER TABLE public.usuarios
+  ADD COLUMN IF NOT EXISTS area varchar(60),
+  ADD COLUMN IF NOT EXISTS habilidades text[] NOT NULL DEFAULT '{}',
+  ADD COLUMN IF NOT EXISTS portfolio_url text;
+COMMIT;
+```
+
+Essa migração apenas adiciona colunas ausentes, mantém valores existentes e pode ser executada novamente. Não recria tabelas, não remove usuários, não modifica senhas, IDs ou nomes de usuário. Para este reparo, use essa migração específica; o schema completo também contém transformações históricas de nomes de usuário. O lock timeout interrompe a migração se não for possível obter o bloqueio em cinco segundos; nesse caso, a transação deve ser revertida e a execução repetida em horário adequado. Uma coluna `habilidades` já existente com outro tipo requer análise própria; `IF NOT EXISTS` não converte tipos nem reescreve dados.
+
+Diagnóstico somente leitura, com as mesmas variáveis de ambiente do backend:
+
+```sh
+npm run db:check-users
+```
+
+Execute também no Shell do serviço Render para conferir o banco efetivamente usado pelo deploy. A saída informa schema/tabela resolvidos, colunas ausentes e incompatibilidade no tipo de `habilidades`, sem imprimir a URL de conexão nem dados de usuários. Na análise de 30/11, o banco conectado ao `.env` local já tinha as três colunas com os tipos esperados. O erro foi reproduzido com o Sequelize instalado em uma tabela temporária com o schema anterior; sem acesso ao ambiente do Render, isso não comprova qual banco/versão está em produção.
+
+Os eventos internos `registration_error`, `login_error` e `current_user_error` incluem `request_id`, etapa (`operation`), código, tipo do erro e, quando disponíveis, schema, tabela, coluna e posição. Para `42703`, o logger extrai somente identificadores da mensagem padronizada quando o driver não fornece `column`. Não registra SQL, parâmetros, mensagens completas, detalhes, stack, senha, hash, e-mail ou corpo da requisição. Exemplo:
+
+```json
+{"event":"registration_error","request_id":"...","error":"42703","error_type":"SequelizeDatabaseError","operation":"create_user","table":"usuarios","column":"habilidades","position":98}
+```
+
+Validação: `npm run test:auth:postgres` executa os controllers reais por HTTP e o Sequelize contra PostgreSQL, em uma única transação com tabela temporária e rollback. Reproduz o INSERT antigo com `42703`, verifica cadastro 201 e login 200 por e-mail/usuário em schemas anterior e migrado, conta preexistente sintética preservada, senha errada 401, duplicidades 409, bcrypt, cookies e defaults. Executa a migração duas vezes somente em `pg_temp.usuarios`. Também confirma que uma coluna obrigatória ausente continua gerando 500, com log preciso e resposta pública genérica. Não grava em tabelas públicas nem consome suas sequências. Os testes de sessão/cadastro e de logs rodam em `npm test`.
+
+A suíte geral já apresenta uma falha independente desta correção: `tests/seguranca-estatica.test.js` exige ausência dos arquivos de login Google, mas `src/controllers/googleAuthController.js` e `src/services/googleAuth.js` ainda existem no commit original. As rotas ativas não os importam. Esses arquivos e o teste foram preservados. A publicação no Render e a confirmação após deploy permanecem externas a esta alteração local.

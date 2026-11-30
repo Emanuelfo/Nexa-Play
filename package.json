@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node src/app.js",
     "test": "node --test tests/*.test.js",
+    "db:check-users": "node scripts/check-user-schema.cjs",
+    "test:auth:postgres": "node tests/registration-schema-live.cjs",
     "test:e2e": "node tests/e2e/run.mjs"
   },
   "license": "ISC",

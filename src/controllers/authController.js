@@ -4,8 +4,10 @@ const { where, fn, col } = require("sequelize");
 const Usuario = require("../models/Usuario");
 const { ehEmail } = require("../utils/validacao");
 const { dadosPublicos, gerarToken } = require("./usuarioController");
+const logErro = require("../utils/logErro");
 
 async function login(req, res) {
+  let operation = "validate_login";
   try {
     const { id_login, senha, lembrar } = req.body;
     const invalido = () => res.status(401).json({ mensagem: "E-mail, usuário ou senha incorretos. Confira os dados ou crie uma conta." });
@@ -18,6 +20,7 @@ async function login(req, res) {
 
     const identificador = id_login.trim();
     const attributes = ["id", "nome_usuario", "email", "pontos", "senha"];
+    operation = "find_login_user";
     const usuario = ehEmail(identificador)
       ? await Usuario.findOne({ attributes, where: where(fn("lower", fn("trim", col("email"))), identificador.toLowerCase()) })
       : await Usuario.findOne({
@@ -26,18 +29,16 @@ async function login(req, res) {
       });
 
     // Contas sem hash de senha (legado) nunca passam por este caminho.
+    operation = "verify_password";
     if (usuario && typeof usuario.senha === "string" && usuario.senha
       && await bcrypt.compare(String(senha), usuario.senha)) {
+      operation = "issue_session";
       setSession(req, res, gerarToken(usuario, !!lembrar), !!lembrar);
       return res.json({ usuario: dadosPublicos(usuario) });
     }
     invalido();
   } catch (erro) {
-    console.error(JSON.stringify({
-      event: "login_error",
-      request_id: req.requestId,
-      error: erro.original?.code || erro.parent?.code || erro.name,
-    }));
+    logErro("login_error", req, erro, { operation, table: "usuarios" });
     res.status(500).json({ mensagem: "Não foi possível fazer login." });
   }
 }
