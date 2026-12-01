@@ -1,4 +1,4 @@
-# Contrato da área social do Nexa Quest
+# Contrato da área social da Nexa Play
 
 Idioma: pt-BR. Identidade e tokens: [DESIGN.md](DESIGN.md). Implementação sem framework, com shell e renderizadores canônicos em `public/js/main.js`; chamadas e feedback em `public/js/functions.js`.
 

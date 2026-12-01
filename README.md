@@ -1,5 +1,9 @@
 # Nexa Play — site + API com banco de dados PostgreSQL
 
+Nexa Play é a empresa, o site e a rede social de aprendizagem e colaboração.
+Nexa Quest é exclusivamente o jogo integrado à Nexa Play; publicações, perfis, projetos, equipes e comunidade pertencem à Nexa Play.
+Os nomes técnicos das rotas e o domínio de hospedagem são preservados independentemente da marca exibida.
+
 Site em HTML5/CSS3/JavaScript puro com backend **Node.js + Express + Sequelize + PostgreSQL**:
 contas (cadastro e login convencionais, com e-mail ou usuário e senha), sessões com JWT, projetos e mensagens de contato ficam no banco.
 

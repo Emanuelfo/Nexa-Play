@@ -1,4 +1,4 @@
-/* Nexa Quest — movimento das páginas públicas (Inicial, Nexa Quest e Sobre).
+/* Nexa Play — movimento das páginas públicas (Inicial, Nexa Quest e Sobre).
    Sem dependências. Faz três coisas pequenas:
    1. revela as cenas ilustradas ([data-reveal]) uma única vez, ao rolar;
    2. dispara a montagem das cenas-chave ([data-reveal="montagem"]);

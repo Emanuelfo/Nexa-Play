@@ -122,7 +122,7 @@ function shareSocialPost(data) {
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-labelledby', 'social-share-title');
   const title = document.createElement('h2'); title.id = 'social-share-title'; title.textContent = 'Compartilhar publicação';
-  const hint = document.createElement('p'); hint.textContent = 'Envie este link para quem tem uma conta Nexa Quest. As regras de privacidade da publicação continuam valendo.';
+  const hint = document.createElement('p'); hint.textContent = 'Envie este link para quem tem uma conta na Nexa Play. As regras de privacidade da publicação continuam valendo.';
   const label = document.createElement('label'); label.className = 'nq-share-label'; label.textContent = 'Link da publicação';
   const input = document.createElement('input'); input.type = 'url'; input.readOnly = true; input.value = data.url; input.autofocus = true; label.append(input);
   const status = document.createElement('p'); status.className = 'feed-status'; status.setAttribute('role', 'status');
@@ -468,7 +468,7 @@ function renderSocialShell(host, user) {
   const page = document.body.dataset.page;
   const navigation = [
     { key: 'inicio', label: 'Início', href: `${root}paginas/inicio.html`, path: NQ_ICON.home },
-    { key: 'jogo', label: 'Jogo', href: `${root}${GAME_PAGE}`, path: NQ_ICON.game },
+    { key: 'jogo', label: 'Jogar Nexa Quest', short: 'Jogo', href: `${root}${GAME_PAGE}`, path: NQ_ICON.game },
     { key: 'projetos-explorar', label: 'Projetos', short: 'Projetos', href: `${root}paginas/explorar-projetos.html`, path: NQ_ICON.explore },
     { key: 'amigos', label: 'Pessoas', href: `${root}paginas/amigos.html`, path: NQ_ICON.people },
     { key: 'meus-projetos', label: 'Meus projetos', href: `${root}paginas/meus-projetos.html`, path: NQ_ICON.projects },
@@ -482,7 +482,7 @@ function renderSocialShell(host, user) {
 
   host.className = 'site-header social-topbar';
   host.innerHTML = `<div class="nq-top">
-    <a class="nq-brand-mobile" href="${root}paginas/inicio.html" aria-label="Nexa Quest — início"><img src="${root}assets/imagens/logo-escura-quest.svg" alt="Nexa Quest" width="52" height="28"></a>
+    <a class="nq-brand-mobile" href="${root}paginas/inicio.html" aria-label="Nexa Play — início"><img src="${root}assets/imagens/logo-escura.svg" alt="Nexa Play" width="52" height="28"></a>
     <p class="nq-top-title" data-top-title>${NQ_PAGE_TITLE[page] || ''}</p>
     <form class="nq-search" role="search" action="${root}paginas/amigos.html">
       ${nqSvg(NQ_ICON.search)}
@@ -503,7 +503,7 @@ function renderSocialShell(host, user) {
           <a href="${profile}">Meu perfil</a>
           <a href="${root}paginas/meus-projetos.html">Meus projetos</a>
           <a href="${root}paginas/estatisticas.html">Atividade no jogo</a>
-          <a href="${root}${GAME_PAGE}" data-game>Acessar o jogo</a>
+          <a href="${root}${GAME_PAGE}" data-game>Jogar Nexa Quest</a>
           <button type="button" id="logout">Sair da conta</button>
         </div>
       </div>
@@ -549,7 +549,7 @@ function renderSocialShell(host, user) {
   const sidebar = document.createElement('nav');
   sidebar.className = 'nq-nav';
   sidebar.setAttribute('aria-label', 'Principal');
-  sidebar.innerHTML = `<a class="nq-brand" href="${root}paginas/inicio.html" aria-label="Nexa Quest — início"><img src="${root}assets/imagens/logo-branca-quest.svg" alt="Nexa Quest" width="96" height="74"></a>
+  sidebar.innerHTML = `<a class="nq-brand" href="${root}paginas/inicio.html" aria-label="Nexa Play — início"><img src="${root}assets/imagens/logo-branca.svg" alt="Nexa Play" width="96" height="74"></a>
     <a class="nq-create" href="${createHref}"${page === 'projeto-criar' ? ' aria-current="page"' : ''}>${nqSvg(NQ_ICON.plus)}<span>Criar projeto</span></a>
     <ul>${navigation.map(item => `<li>${link(item)}</li>`).join('')}</ul>
     <ul class="nq-nav-secondary">
@@ -593,9 +593,9 @@ function renderSocialShell(host, user) {
       </section>
       <section class="nq-box nq-game" aria-labelledby="rail-game-title">
         <img class="nq-game-mascot" src="${root}assets/imagens/golfinho-fone.svg" alt="" width="120" height="76">
-        <h2 id="rail-game-title">Acessar o jogo</h2>
+        <h2 id="rail-game-title">Jogo Nexa Quest</h2>
         <p>Continue suas missões no Nexa Quest.</p>
-        <a class="btn btn-sm" href="${root}${GAME_PAGE}" data-game>Acessar o jogo</a>
+        <a class="btn btn-sm" href="${root}${GAME_PAGE}" data-game>Jogar Nexa Quest</a>
       </section>`;
     const recent = $('.home-recent');
     const placeRecent = () => {
@@ -758,7 +758,7 @@ function renderHeader() {
   const link = (href, txt, key) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}>${txt}</a>`;
   const inicial = user ? user.nome_usuario[0].toUpperCase() : NP.icon.user;
   host.className = 'site-header';
-  host.innerHTML = `<div class="wrap"><a class="brand" href="${home}" aria-label="Nexa Quest — início"><img src="${r}assets/imagens/logo-escura-quest.svg" alt="Nexa Play" width="157" height="84"></a>
+  host.innerHTML = `<div class="wrap"><a class="brand" href="${home}" aria-label="Nexa Play — início"><img src="${r}assets/imagens/logo-escura.svg" alt="Nexa Play" width="157" height="84"></a>
   <nav class="nav" id="nav" aria-label="Principal">${user
       ? link(home, 'Início', 'inicio') + link(perfil + '#missoes', 'Missões', 'missoes') + link(perfil + '#desafios', 'Desafios', 'desafios') + link(perfil, 'Meu Perfil', 'perfil')
       : link(home, 'Início', 'inicio') + link(r + 'paginas/sobre-nexa-play.html', 'Sobre', 'sobre') + link(r + 'paginas/login.html', 'Login', 'login')}</nav>
@@ -799,8 +799,8 @@ function renderFooter() {
   const r = NP.root(), logged = !!NP.currentUser();
   host.className = 'site-footer';
   host.innerHTML = `<div class="shell pf">
-  <div class="pf-brand"><a href="${r || "./"}" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Uma criação da Nexa Play.</p></div>
-  <div><h3>Nexa Play</h3><ul><li><a href="${r || "./"}">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
+  <div class="pf-brand"><a href="${r || "./"}" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Nexa Play: empresa, site e rede social. Jogue Nexa Quest dentro da plataforma.</p></div>
+  <div><h3>Nexa Play</h3><ul><li><a href="${r || "./"}">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Jogo Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
   <div><h3>Sua conta</h3><ul>${logged
       ? `<li><a href="${r}paginas/inicio.html">Ir para a plataforma</a></li>`
       : `<li><a href="${r}paginas/criar-conta.html">Criar conta</a></li><li><a href="${r}paginas/login.html">Entrar</a></li>`}</ul></div>
@@ -1742,7 +1742,7 @@ function renderProfileData(profile, ownProfile) {
   card.removeAttribute('data-profile-pending');
   card.setAttribute('aria-busy', 'false');
   $('[data-profile-name]', card).textContent = profile.nome_exibicao || profile.nome_usuario || 'Jogador';
-  document.title = `${profile.nome_exibicao || profile.nome_usuario || 'Perfil'} | Nexa Quest`;
+  document.title = `${profile.nome_exibicao || profile.nome_usuario || 'Perfil'} | Nexa Play`;
   $('[data-profile-handle]', card).textContent = `@${profile.nome_usuario || ''}`;
   const bio = $('[data-profile-bio]', card);
   bio.textContent = profile.biografia || '';
@@ -3081,7 +3081,7 @@ function renderProjectInvite(project) {
   const root = $('#project-detail');
   root.setAttribute('aria-busy', 'false');
   $('[data-project-title]').textContent = project.titulo;
-  document.title = `${project.titulo} | Nexa Quest`;
+  document.title = `${project.titulo} | Nexa Play`;
   $('[data-project-category]').textContent = project.categoria;
   $('[data-project-visibility]').textContent = 'Privado';
   $('[data-project-type]').textContent = project.tipo === 'equipe' ? 'Projeto em equipe' : 'Projeto individual';
@@ -3131,7 +3131,7 @@ function renderProjectDetails(project) {
   root.querySelector('[data-project-invite-answer]')?.remove();
   for (const selector of ['.project-detail-grid']) { const element = $(selector); if (element) element.hidden = false; }
   $('[data-project-title]').textContent = project.titulo;
-  document.title = `${project.titulo} | Nexa Quest`;
+  document.title = `${project.titulo} | Nexa Play`;
   $('[data-project-description]').textContent = project.descricao;
   const contribute = $('[data-project-contribution]');
   contribute.hidden = !project.como_contribuir;

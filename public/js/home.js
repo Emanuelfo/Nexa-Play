@@ -1,4 +1,4 @@
-/* Nexa Quest — home: seção "Gamificação".
+/* Nexa Play — home: seção "Gamificação".
    Os cinco marcos começam "bloqueados" e destravam quando passam pela linha de leitura (62% da tela);
    a barra de nível sobe junto. Voltar a rolagem tranca de novo, como o manifesto logo acima.
    O JS só escreve classes (.nq-lvl--live, .is-open, .on, .is-complete) e o contador; todo o visual está em css/home.css.

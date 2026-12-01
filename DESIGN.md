@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Nexa Quest
+name: Nexa Play
 description: 'Uma plataforma educacional de criação prática e colaborativa, com identidade própria: ilustração autoral, cor sólida e botões adesivo.'
 colors:
   primary: "#1f5eff"
@@ -25,13 +25,13 @@ spacing:
   section: "clamp(64px, 9vw, 120px)"
 ---
 
-# Nexa Quest
+# Nexa Play
 
 ## Overview
 
 A referência de estética é o uso de ilustração 2D própria, cenários completos, seções
 com composições diferentes e botões com personalidade (EnxadaHost), **adaptado** à marca:
-nada de cores, personagens ou componentes copiados. A assinatura do Nexa Quest é o
+nada de cores, personagens ou componentes copiados. A assinatura da Nexa Play é o
 golfinho original num "mar de circuitos": terraços arredondados, sol âmbar, nuvens-pílula
 e traços de circuito no lugar das algas.
 

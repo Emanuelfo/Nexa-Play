@@ -1,4 +1,4 @@
-/* Equipe do Nexa Quest (página Sobre).
+/* Equipe da Nexa Play (página Sobre).
    As fotos ficam em ../assets/imagens/. Se um arquivo não carregar, o quadro mostra
    a inicial do nome no lugar da imagem, mantendo o layout da seção. */
 (() => {

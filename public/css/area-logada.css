@@ -1,4 +1,4 @@
-/* Nexa Quest — sistema visual da experiência autenticada e de acesso */
+/* Nexa Play — sistema visual da experiência autenticada e de acesso */
 body[data-protected],
 body[data-page="auth"] {
   --app-navy: #091b50;
@@ -3516,7 +3516,7 @@ body[data-protected] .game-history-points {
   }
 }
 
-/* Nexa Quest social product language */
+/* Nexa Play social product language */
 body[data-protected] {
   --app-navy: #18395b;
   --app-blue: #2f668f;

@@ -6,7 +6,7 @@
   const { root = '', page } = document.body.dataset;
   const links = [
     [(root || './'), 'Inicial', 'inicio'],
-    [root + 'paginas/nexa-quest.html', 'Nexa Quest', 'nexa-quest'],
+    [root + 'paginas/nexa-quest.html', 'Jogo Nexa Quest', 'nexa-quest'],
     [root + 'paginas/sobre-nexa-play.html', 'Sobre', 'sobre'],
   ].map(([url, label, key]) =>
     `<a href="${url}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`
@@ -18,7 +18,7 @@
         <img src="${root}assets/imagens/logo-escura.svg" width="64" height="54" alt="Nexa Play">
       </a>
       <nav class="nx-nav" aria-label="Principal">${links}</nav>
-      <a class="nx-nav-access" href="${root}paginas/inicio.html">Acessar plataforma</a>
+      <a class="nx-nav-access" href="${root}paginas/inicio.html">Entrar na Nexa Play</a>
       <details class="nx-mobile-menu">
         <summary aria-label="Menu de navegação">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

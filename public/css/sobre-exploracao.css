@@ -1,4 +1,4 @@
-/* About page: same palette and display typography as the Nexa Quest landing.
+/* About page: same palette and display typography as the Nexa Play landing.
    Scoped to .nq-about to preserve shared pages and existing interactions. */
 .nq-about{--about-ink:#091e5b;--about-blue:#1f5eff;--about-cyan:#4cc3ff;--about-paper:#e3f0ff;--about-deep:#050f33}
 .nqa-shell{width:min(1240px,calc(100% - 96px));margin-inline:auto}

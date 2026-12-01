@@ -1,4 +1,4 @@
-/* Nexa Quest — área social (início, projetos, perfil, pessoas).
+/* Nexa Play — área social (início, projetos, perfil, pessoas).
    Folha independente da landing, mas com a mesma identidade: azul #2457eb, tinta #091e5b,
    Fredoka nos títulos e botões, Inter no texto.
    Princípios: menu lateral azul, fundo cinza muito claro, cards brancos com borda de 1px,
@@ -3248,7 +3248,7 @@ body[data-page="projeto-criar"] .project-form-card {
   color: var(--nq-muted);
 }
 
-/* ---------- Identidade Nexa Quest ---------- */
+/* ---------- Identidade Nexa Play ---------- */
 /* Tons de avatar, acento dourado de conquista, capa padrão com ondas da marca e estados vazios com o mascote. */
 /* Avatar: tom estável por usuário, para o feed ter ritmo visual sem foto. */
 .nq-avatar[data-tone="0"] { background: var(--nq-tone-0-bg); color: var(--nq-tone-0-fg); }

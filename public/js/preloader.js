@@ -1,4 +1,4 @@
-/* Preloader do Nexa Quest: decide quando a interface está pronta e a revela com um fade de opacidade.
+/* Preloader do Nexa Play: decide quando a interface está pronta e a revela com um fade de opacidade.
    Reutilizável: qualquer página com <html class="np-loading"> + #np-preloader + este script (primeiro da lista, com defer).
 
    A página só é revelada quando TUDO isto estiver pronto:

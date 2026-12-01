@@ -1,4 +1,4 @@
-/* Nexa Quest — interações da área social (v2).
+/* Nexa Play — interações da área social (v2).
    Melhoria progressiva sobre main.js: usa só dados reais da API, sem dados fictícios. */
 (() => {
   'use strict';

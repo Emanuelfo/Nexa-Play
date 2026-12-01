@@ -1,4 +1,4 @@
-/* Tela de carregamento (preloader) do Nexa Quest.
+/* Tela de carregamento (preloader) do Nexa Play.
    Primeira folha do <head>: pequena, sem dependências e sem @import, para ser pintada antes das demais
    (as folhas pesadas ficam no início do <body>, depois do preloader, e não atrasam este primeiro paint).
    Identidade: navy sólido #091e5b, golfinho original e um anel discreto em âmbar. Sem degradê nem brilho.

@@ -38,6 +38,10 @@ test('metadados públicos são estáticos, individuais e coerentes com o JSON-LD
     const data = JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(data['@context'], 'https://schema.org');
     assert.equal(data['@graph'][0].url, origin + '/');
+    assert.equal(data['@graph'].find(x => x['@type'] === 'WebSite').name, 'Nexa Play');
+    assert.equal(data['@graph'].find(x => x['@type'] === 'Organization').name, 'Nexa Play');
+    assert.ok(head.includes('property="og:site_name" content="Nexa Play"'));
+    assert.match(title, /Nexa Play/);
     const page = data['@graph'].find(x => ['WebPage', 'AboutPage'].includes(x['@type']));
     assert.equal(page.url, canonical(file)); assert.equal(page.name, title); assert.equal(page.description, description);
     assert.doesNotMatch(JSON.stringify(data), /aggregateRating|review|postalAddress/);
@@ -79,7 +83,7 @@ test('Vercel preserva arquivos públicos, proxy da API, redirecionamentos e veri
   const robots = read('public/robots.txt');
   assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
   assert.deepEqual([...robots.matchAll(/Disallow: (.*)/g)].map(m => m[1]), ['/api/']);
-  for (const file of ['public/assets/icones/favicon.png', 'public/assets/imagens/nexa-quest-social.png']) {
+  for (const file of ['public/assets/icones/favicon.png', 'public/assets/imagens/nexa-quest-social.png', 'public/assets/imagens/nexa-play-social.png']) {
     const png = fs.readFileSync(path.join(root, file));
     assert.equal(png.subarray(1, 4).toString(), 'PNG');
     assert.equal(png.readUInt32BE(16), file.includes('favicon') ? 96 : 1200);
