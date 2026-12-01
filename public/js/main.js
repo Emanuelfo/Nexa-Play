@@ -749,7 +749,7 @@ function setBusy(button, busy) {
 
 function renderHeader() {
   const host = $('[data-component="header"]'); if (!host) return;
-  const r = NP.root(), user = NP.currentUser(), home = r + (user ? 'paginas/inicio.html' : 'index.html'), page = document.body.dataset.page;
+  const r = NP.root(), user = NP.currentUser(), home = (user ? r + 'paginas/inicio.html' : (r || './')), page = document.body.dataset.page;
   if (document.body.dataset.protected && user) {
     renderSocialShell(host, user);
     return;
@@ -799,8 +799,8 @@ function renderFooter() {
   const r = NP.root(), logged = !!NP.currentUser();
   host.className = 'site-footer';
   host.innerHTML = `<div class="shell pf">
-  <div class="pf-brand"><a href="${r}index.html" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Uma criação da Nexa Play.</p></div>
-  <div><h3>Nexa Play</h3><ul><li><a href="${r}index.html">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
+  <div class="pf-brand"><a href="${r || "./"}" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Uma criação da Nexa Play.</p></div>
+  <div><h3>Nexa Play</h3><ul><li><a href="${r || "./"}">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
   <div><h3>Sua conta</h3><ul>${logged
       ? `<li><a href="${r}paginas/inicio.html">Ir para a plataforma</a></li>`
       : `<li><a href="${r}paginas/criar-conta.html">Criar conta</a></li><li><a href="${r}paginas/login.html">Entrar</a></li>`}</ul></div>

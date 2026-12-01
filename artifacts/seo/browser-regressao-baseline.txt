@@ -1,0 +1,10 @@
+PASS A02 URL sem dados pessoais com sessão lenta http://127.0.0.1:4173/paginas/sobre-nexa-play.html
+FAIL A02 sucesso exibido 
+PASS A02 sem envio duplicado enviados=1
+PASS A12 foco no primeiro campo inválido 
+PASS A12 aria-invalid + aria-describedby 
+PASS A06 resultados = última categoria (Arte e design) cards=3
+PASS A06 chip pressionado = Arte e design 
+PASS A16 sem resultado de filtro tem mensagem própria Nenhum projeto encontrado  Não há projetos públicos na categoria Arte e design para “zzzz”. Tente ou
+PASS A07 resultados correspondem ao termo atual (abe) A ABEL @abel Ver perfil Ver projetos Adicionar
+1 verificação(ões) falharam

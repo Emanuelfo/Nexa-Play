@@ -10,7 +10,7 @@ const esperar = async () => { for (let i = 0; i < 50; i++) { try { await fetch(b
 let codigo = 0;
 try {
   await esperar();
-  for (const arquivo of ['csp.mjs', 'regressao.mjs', 'jogo.mjs']) {
+  for (const arquivo of ['csp.mjs', 'regressao.mjs', 'jogo.mjs', 'seo.mjs']) {
     console.log(`\n== ${arquivo}`);
     const filho = spawn(process.execPath, [path.join(dir, arquivo)], { env: { ...process.env, BASE: base }, stdio: 'inherit' });
     const saida = await new Promise(resolve => filho.on('exit', resolve));

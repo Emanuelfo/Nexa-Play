@@ -1,0 +1,31 @@
+[anon] index.html -> / | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/login.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/criar-conta.html -> /paginas/criar-conta.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/nexa-quest.html -> /paginas/nexa-quest.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/sobre-nexa-play.html -> /paginas/sobre-nexa-play.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/saiba-mais.html -> /paginas/nexa-quest.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/inicio.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/explorar-projetos.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/criar-projeto.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/meus-projetos.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/amigos.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/meu-perfil.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/estatisticas.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/jogo.html -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[anon] paginas/projeto.html?id=100 -> /paginas/login.html | error: Failed to load resource: the server responded with a status of 401 (Unauthorized) || error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[logado] index.html -> / | sem erros
+[logado] paginas/login.html -> /paginas/inicio.html | sem erros
+[logado] paginas/criar-conta.html -> /paginas/criar-conta.html | sem erros
+[logado] paginas/nexa-quest.html -> /paginas/nexa-quest.html | sem erros
+[logado] paginas/sobre-nexa-play.html -> /paginas/sobre-nexa-play.html | sem erros
+[logado] paginas/saiba-mais.html -> /paginas/nexa-quest.html | sem erros
+[logado] paginas/inicio.html -> /paginas/inicio.html | sem erros
+[logado] paginas/explorar-projetos.html -> /paginas/explorar-projetos.html | sem erros
+[logado] paginas/criar-projeto.html -> /paginas/criar-projeto.html | sem erros
+[logado] paginas/meus-projetos.html -> /paginas/meus-projetos.html | sem erros
+[logado] paginas/amigos.html -> /paginas/amigos.html | sem erros
+[logado] paginas/meu-perfil.html -> /paginas/meu-perfil.html#publicacoes | sem erros
+[logado] paginas/estatisticas.html -> /paginas/estatisticas.html | sem erros
+[logado] paginas/jogo.html -> /paginas/jogo.html | error: Failed to load resource: the server responded with a status of 404 ()
+[logado] paginas/projeto.html?id=100 -> /paginas/projeto.html?id=100 | sem erros
+1 página(s) com erro de console/CSP

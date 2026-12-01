@@ -1,0 +1,7 @@
+PASS 360x800 {"box":[336,189,1.778],"iframe":[334,187],"bottom":308,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[360,202,360,800],"hint":true,"exitOk":true} | js ok
+PASS 390x844 {"box":[366,206,1.778],"iframe":[364,204],"bottom":325,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[390,219,390,844],"hint":true,"exitOk":true} | js ok
+PASS 844x390 {"box":[391,220,1.778],"iframe":[389,218],"bottom":355,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[693,390,844,390],"hint":false,"exitOk":true} | js ok
+PASS 768x1024 {"box":[652,367,1.778],"iframe":[650,365],"bottom":502,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[768,432,768,1024],"hint":true,"exitOk":true} | js ok
+PASS 1024x768 {"box":[898,505,1.778],"iframe":[896,503],"bottom":640,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[1014,570,1024,768],"hint":false,"exitOk":true} | js ok
+PASS 1366x768 {"box":[1063,598,1.778],"iframe":[1061,596],"bottom":737,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[1356,763,1366,768],"hint":false,"exitOk":true} | js ok
+PASS 1920x1080 {"box":[1544,868,1.778],"iframe":[1542,866],"bottom":1007,"hscroll":false,"fsButtons":1} | FS {"native":true,"imm":false,"iframeSame":true,"frameInFS":[1910,1074,1920,1080],"hint":false,"exitOk":true} | js ok

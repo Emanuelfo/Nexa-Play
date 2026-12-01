@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "namespace": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+  "urls": [
+    "https://nexaquest-kappa.vercel.app/",
+    "https://nexaquest-kappa.vercel.app/paginas/nexa-quest.html",
+    "https://nexaquest-kappa.vercel.app/paginas/sobre-nexa-play.html"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "width": 1366,
+    "file": "index.html",
+    "heightBefore": 4667,
+    "heightAfter": 4667,
+    "changedPixels": 15,
+    "totalPixels": 6375122,
+    "maxChannelDelta": 1,
+    "unchangedPercent": 99.99976471038515
+  },
+  {
+    "width": 1366,
+    "file": "nexa-quest.html",
+    "heightBefore": 4591,
+    "heightAfter": 4591,
+    "changedPixels": 8,
+    "totalPixels": 6271306,
+    "maxChannelDelta": 1,
+    "unchangedPercent": 99.99987243486444
+  },
+  {
+    "width": 1366,
+    "file": "sobre-nexa-play.html",
+    "heightBefore": 3722,
+    "heightAfter": 3722,
+    "changedPixels": 0,
+    "totalPixels": 5084252,
+    "maxChannelDelta": 0,
+    "unchangedPercent": 100
+  },
+  {
+    "width": 390,
+    "file": "index.html",
+    "heightBefore": 6270,
+    "heightAfter": 6270,
+    "changedPixels": 93,
+    "totalPixels": 2445300,
+    "maxChannelDelta": 3,
+    "unchangedPercent": 99.99619678567046
+  },
+  {
+    "width": 390,
+    "file": "nexa-quest.html",
+    "heightBefore": 5744,
+    "heightAfter": 5744,
+    "changedPixels": 1,
+    "totalPixels": 2240160,
+    "maxChannelDelta": 1,
+    "unchangedPercent": 99.9999553603314
+  },
+  {
+    "width": 390,
+    "file": "sobre-nexa-play.html",
+    "heightBefore": 3788,
+    "heightAfter": 3788,
+    "changedPixels": 0,
+    "totalPixels": 1477320,
+    "maxChannelDelta": 0,
+    "unchangedPercent": 100
+  }
+]

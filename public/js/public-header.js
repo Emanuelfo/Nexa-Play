@@ -5,7 +5,7 @@
 
   const { root = '', page } = document.body.dataset;
   const links = [
-    [root + 'index.html', 'Inicial', 'inicio'],
+    [(root || './'), 'Inicial', 'inicio'],
     [root + 'paginas/nexa-quest.html', 'Nexa Quest', 'nexa-quest'],
     [root + 'paginas/sobre-nexa-play.html', 'Sobre', 'sobre'],
   ].map(([url, label, key]) =>
@@ -14,7 +14,7 @@
 
   header.innerHTML = `
     <div class="nx-nav-wrap">
-      <a class="nx-brand" href="${root}index.html" aria-label="Nexa Play — página inicial">
+      <a class="nx-brand" href="${root || "./"}" aria-label="Nexa Play — página inicial">
         <img src="${root}assets/imagens/logo-escura.svg" width="64" height="54" alt="Nexa Play">
       </a>
       <nav class="nx-nav" aria-label="Principal">${links}</nav>

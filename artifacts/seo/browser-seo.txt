@@ -1,0 +1,23 @@
+PASS HTTP 200 /sitemap.xml
+PASS HTTP 200 /robots.txt
+PASS HTTP 200 /google12f705b286ee6467.html
+PASS HTTP 200 /assets/icones/favicon.png
+PASS HTTP 200 /assets/imagens/nexa-quest-social.png
+PASS redirect permanente /index.html?origem=teste /?origem=teste
+PASS redirect permanente /paginas/saiba-mais.html /paginas/nexa-quest.html
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 1366 /
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 1366 /paginas/nexa-quest.html
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 1366 /paginas/sobre-nexa-play.html
+PASS contato preservado: envio à API simulada e URL sem dados pessoais 1366
+PASS anônimo redirecionado ao login e noindex 1366 /paginas/inicio.html
+PASS anônimo redirecionado ao login e noindex 1366 /paginas/perfil-publico.html?id=1
+PASS anônimo redirecionado ao login e noindex 1366 /paginas/projeto.html?id=100
+PASS anônimo redirecionado ao login e noindex 1366 /paginas/jogo.html
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 390 /
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 390 /paginas/nexa-quest.html
+PASS público: canonical, JSON-LD, H1, imagens, navegação, CSP e largura 390 /paginas/sobre-nexa-play.html
+PASS contato preservado: envio à API simulada e URL sem dados pessoais 390
+PASS anônimo redirecionado ao login e noindex 390 /paginas/inicio.html
+PASS anônimo redirecionado ao login e noindex 390 /paginas/perfil-publico.html?id=1
+PASS anônimo redirecionado ao login e noindex 390 /paginas/projeto.html?id=100
+PASS anônimo redirecionado ao login e noindex 390 /paginas/jogo.html

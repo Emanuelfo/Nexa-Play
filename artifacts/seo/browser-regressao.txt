@@ -1,0 +1,18 @@
+PASS A02 URL sem dados pessoais com sessão lenta http://127.0.0.1:4173/paginas/sobre-nexa-play.html
+FAIL A02 sucesso exibido 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#contato-status.ok:has-text("Mensagem enviada")') to be visible
+
+    at C:\Users\EMANUE~1\AppData\Local\Temp\nexa-seo-checks\regressao.mjs:18:14 {
+  log: [
+    `  - waiting for locator('#contato-status.ok:has-text("Mensagem enviada")') to be visible`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

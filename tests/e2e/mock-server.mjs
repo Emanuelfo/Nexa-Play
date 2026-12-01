@@ -7,7 +7,7 @@ const socialFixtures = process.env.SOCIAL_FIXTURES === '1' ? createSocialFixture
 const ROOT = process.env.ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PUB = path.join(ROOT, 'public');
 const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-const MIME = { '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.mp4':'video/mp4' };
+const MIME = { '.html':'text/html; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.mp4':'video/mp4' };
 const rules = (vercel.headers||[]).map(r => ({ re: new RegExp('^' + r.source.replace(/\(\.\*\)/g, '.*') + '$'), headers: r.headers }));
 const log = { requests: [], mensagens: [] }; let logged = true;
 const cats = ['Jogos','Arte e design','Programação','Educação'];
@@ -52,6 +52,11 @@ async function api(req, res, url) {
 }
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
+  const redirect = (vercel.redirects || []).find(r => r.source === url.pathname);
+  if (redirect) {
+    res.writeHead(redirect.permanent ? 308 : 307, { location: redirect.destination + url.search });
+    return res.end();
+  }
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   let f = path.join(PUB, decodeURIComponent(url.pathname)); if (!f.startsWith(PUB)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');

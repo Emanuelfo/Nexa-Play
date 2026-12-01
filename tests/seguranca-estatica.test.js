@@ -39,13 +39,18 @@ test('páginas não usam estilos nem scripts inline (compatível com a CSP)', ()
     const html = ler(arquivo);
     assert.doesNotMatch(html, /\sstyle="/, `${arquivo}: atributo style inline`);
     assert.doesNotMatch(html, /<style[\s>]/, `${arquivo}: <style>`);
-    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)[^>]*>/, `${arquivo}: script inline`);
+    // JSON-LD é dado inerte, nunca JavaScript executável. A CSP continua estrita.
+    const executavel = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, json) => {
+      assert.doesNotThrow(() => JSON.parse(json), `${arquivo}: JSON-LD válido`);
+      return '';
+    });
+    assert.doesNotMatch(executavel, /<script(?![^>]*\ssrc=)[^>]*>/, `${arquivo}: script inline`);
     assert.doesNotMatch(html, /\son[a-z]+="/i, `${arquivo}: manipulador inline`);
   }
 });
 
 test('não há recursos externos além do itch.io e do YouTube nos arquivos do site', () => {
-  const permitidos = /^https?:\/\/(itch\.io|www\.youtube(-nocookie)?\.com|www\.w3\.org)/;
+  const permitidos = /^https?:\/\/(itch\.io|www\.youtube(-nocookie)?\.com|www\.w3\.org|nexaquest-kappa\.vercel\.app)(\/|$)/;
   for (const arquivo of ['public/index.html', ...arquivos('public/paginas', ['.html']), ...arquivos('public/css', ['.css'])]) {
     for (const [url] of ler(arquivo).matchAll(/(?:src|href)="(https?:\/\/[^"]+)"|url\((https?:\/\/[^)]+)\)|@import\s+url\((https?:\/\/[^)]+)\)/g)) {
       const endereco = url.match(/https?:\/\/[^"')]+/)[0];

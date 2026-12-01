@@ -1,0 +1,116 @@
+RELATÓRIO DE SEO TÉCNICO — NEXA QUEST
+Domínio: https://nexaquest-kappa.vercel.app/
+Data: 30/11/2026
+
+IMPLEMENTAÇÃO
+- public/sitemap.xml: XML UTF-8 com namespace oficial e somente três URLs:
+  https://nexaquest-kappa.vercel.app/
+  https://nexaquest-kappa.vercel.app/paginas/nexa-quest.html
+  https://nexaquest-kappa.vercel.app/paginas/sobre-nexa-play.html
+  Não foram inventadas datas de atualização, frequências ou prioridades.
+- public/robots.txt: permite páginas e recursos de renderização, informa o sitemap
+  e impede rastreamento de /api/. Não bloqueia as telas HTML privadas, permitindo
+  que os mecanismos leiam seu noindex. Não exerce função de segurança.
+- Três páginas indexáveis: títulos e descrições individuais, canonical absoluto
+  sem parâmetros, Open Graph, Twitter summary_large_image e JSON-LD estático.
+- Inicial: título e descrição solicitados pelo usuário.
+- Schema.org: WebSite (Nexa Quest), Organization (equipe Nexa Play, identificada
+  no conteúdo de Sobre), WebPage e AboutPage. Sem avaliações, endereços, contatos
+  ou dados institucionais inventados. JSON-LD é dado inerte; CSP segue estrita,
+  sem unsafe-inline/unsafe-eval. Os testes de segurança distinguem JSON-LD válido
+  de JavaScript executável inline.
+- Cartão PNG 1200 x 630, cerca de 67 KB: composição do logotipo oficial e mascote
+  SVG existentes, sobre o azul da identidade. Nenhuma imagem do site foi substituída.
+- Favicon: SVG existente preservado, com alternativa PNG quadrada 96 x 96 derivada
+  do mesmo arquivo nas páginas indexáveis.
+- Login, cadastro e todas as 10 telas com data-protected: meta noindex, follow.
+  Vercel também emite X-Robots-Tag nessas telas e noindex, nofollow na API.
+  Perfis e projetos ditos públicos dentro da comunidade exigem autenticação;
+  por isso, não entram no sitemap. Redirecionador saiba-mais também não entra.
+- Vercel: redirecionamento permanente (308) /index.html -> / e
+  /paginas/saiba-mais.html -> /paginas/nexa-quest.html. A API continua com o
+  mesmo rewrite para o Render. Configurações raiz/pública sincronizadas.
+- Links de navegação da inicial em main.js/public-header.js apontam diretamente
+  à raiz canônica. Destinos, rótulos visíveis e comportamento permanecem.
+- Três capturas da página Nexa Quest receberam width/height correspondentes às
+  dimensões naturais para reservar espaço, preservando o CSS responsivo.
+- A revisão confirmou H1 único, hierarquia H2/H3, main, alt nas imagens, recursos
+  locais e âncoras válidos nas páginas indexáveis. Lazy loading existente mantido.
+- Nenhuma alteração em CSS, cores, fontes, conteúdo visível, backend, banco,
+  controles de acesso, regras de sessão ou dependências de produção.
+- google12f705b286ee6467.html foi comparado byte a byte com HEAD e está intacto.
+
+VALIDAÇÃO DO SITEMAP E ARQUIVOS
+- XML analisado com xml.etree.ElementTree: válido, namespace correto, 3 URLs.
+- Servidor local: HTTP 200 para sitemap, robots, verificação Google, favicon e
+  imagem social; XML servido como XML. Sem rewrite genérico interceptando arquivos.
+- Redirecionamentos 308 e preservação de query string verificados localmente.
+- O servidor de teste foi ajustado para simular os redirects da configuração e
+  os tipos MIME XML/TXT; não é infraestrutura de produção da Vercel.
+
+VALIDAÇÃO DE INDEXAÇÃO E AUTENTICAÇÃO
+- Cinco testes novos em tests/seo.test.js passaram, cobrindo sitemap, metadados,
+  JSON-LD, arquivos de mídia, canonical, noindex, links, Vercel e verificação Google.
+- Navegador Chrome real/Playwright: três páginas públicas, 1366 e 390 px,
+  canonical, JSON-LD, H1 visível, imagens carregadas, links internos acessíveis,
+  ausência de overflow e ausência de erros de CSP/JavaScript.
+- Telas início, perfil público, projeto e jogo redirecionam anônimos ao login nos
+  dois tamanhos. Todas as telas privadas são cobertas pelo teste estático noindex.
+- Contato testado contra a API simulada: HTTP 201 e mensagem de sucesso.
+- Revisão dos routers confirma middleware auth nas APIs da comunidade. Os testes
+  existentes de sessão/permissões passaram. Não houve teste contra banco real.
+
+VALIDAÇÃO VISUAL E DE FUNCIONALIDADES
+- Comparação de capturas antes/depois com a versão HEAD, nas três páginas públicas
+  em desktop e celular: mesmas dimensões e mais de 99,99% dos pixels inalterados.
+  Diferenças máximas de 1 a 3 níveis por canal em poucos pixels de rasterização.
+  Resultado detalhado: visual-comparison.json.
+- Jogo: testes de sete viewports e tela cheia passaram com API simulada.
+- Auditoria frontend premium estrita: zero achados.
+- Suíte unitária: antes 58/59; depois 63/64. A única falha já existia: teste de
+  segurança exige ausência de arquivos de login Google ainda presentes em HEAD.
+  Eles foram preservados, pois sua remoção não faz parte de SEO.
+- A suíte de regressão de navegador apresenta timeout no contato com sessão
+  artificialmente lenta; a versão HEAD também falha nessa verificação.
+  O envio normal do contato foi confirmado separadamente.
+- A suíte CSP legada encontrou 404 do embed externo itch.io usado pelo mock
+  (ID fictício 0000000); as páginas públicas passaram sem erro de CSP. Não se trata
+  de resultado de verificação do jogo de produção.
+- Não existe build/typecheck/lint de frontend configurado; frontend é estático.
+  node --check passou em main.js e public-header.js; git diff --check sem problemas.
+
+PUBLICAÇÃO E VALIDAÇÃO EXTERNA
+- Nenhum deploy foi executado. Não é possível afirmar que os novos arquivos já
+  estejam acessíveis na produção antes da publicação.
+- Consulta HTTP ao site atual: / = 200; /sitemap.xml = 404; /robots.txt = 404;
+  /google12f705b286ee6467.html = 200.
+- Após publicar este código na Vercel, confirmar que os três arquivos públicos
+  respondem 200, sem login e com os conteúdos esperados; conferir o código-fonte
+  das três páginas para canonical, robots, OG e JSON-LD e testar /index.html.
+
+PROCEDIMENTOS MANUAIS NO GOOGLE SEARCH CONSOLE
+1. Após o deploy, abrir a propriedade já verificada do domínio oficial.
+2. Em Sitemaps, enviar https://nexaquest-kappa.vercel.app/sitemap.xml.
+3. Em Inspeção de URL, testar a URL publicada de cada uma das três páginas.
+   Confirmar acesso permitido e canonical declarado; solicitar indexação.
+4. Após novo rastreamento, acompanhar Indexação de páginas e a canonical escolhida
+   pelo Google. As telas privadas devem permanecer excluídas por noindex.
+5. Validar os dados em https://validator.schema.org/ e, quando aplicável,
+   https://search.google.com/test/rich-results. WebSite/Organization/WebPage não
+   garantem resultado enriquecido nem aumento de posição.
+6. Acompanhar Core Web Vitals com dados reais após publicação. Testes locais
+   não constituem medição de campo nem promessa de pontuação Lighthouse.
+7. Não remover nem renomear o arquivo de verificação existente.
+
+REFERÊNCIAS OFICIAIS CONSULTADAS
+https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+
+REPRODUÇÃO
+node --test tests/seo.test.js
+npm test
+npm run test:e2e (requer playwright-core e Chromium, conforme infraestrutura existente)
+O teste novo de navegador é tests/e2e/seo.mjs, incluído no runner E2E.
+Neste ambiente foi usado o Playwright do runtime fornecido pelo Codex e o Chrome
+instalado, sem acrescentar pacotes ou alterar package-lock.json.

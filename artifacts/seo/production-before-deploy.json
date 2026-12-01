@@ -1,0 +1,11 @@
+{
+  "domain": "https://nexaquest-kappa.vercel.app",
+  "deploymentPerformed": false,
+  "statusBeforeDeploy": {
+    "/": 200,
+    "/sitemap.xml": 404,
+    "/robots.txt": 404,
+    "/google12f705b286ee6467.html": 200
+  },
+  "googleVerificationByteIdenticalToHEAD": true
+}

@@ -52,6 +52,36 @@
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
+    },
+    {
+      "source": "/paginas/(amigos|criar-conta|criar-projeto|estatisticas|explorar-projetos|inicio|jogo|login|meu-perfil|meus-projetos|perfil-publico|projeto).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/paginas/saiba-mais.html",
+      "destination": "/paginas/nexa-quest.html",
+      "permanent": true
     }
   ]
 }
