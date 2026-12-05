@@ -549,7 +549,7 @@ function renderSocialShell(host, user) {
   const sidebar = document.createElement('nav');
   sidebar.className = 'nq-nav';
   sidebar.setAttribute('aria-label', 'Principal');
-  sidebar.innerHTML = `<a class="nq-brand" href="${root}paginas/inicio.html" aria-label="Nexa Play — início"><img src="${root}assets/imagens/logo-branca.svg" alt="Nexa Play" width="96" height="74"></a>
+  sidebar.innerHTML = `<a class="nq-brand" href="${root}paginas/inicio.html" aria-label="Nexa Play — início"><img src="${root}assets/imagens/logo-escura.svg" alt="Nexa Play" width="96" height="74"></a>
     <a class="nq-create" href="${createHref}"${page === 'projeto-criar' ? ' aria-current="page"' : ''}>${nqSvg(NQ_ICON.plus)}<span>Criar projeto</span></a>
     <ul>${navigation.map(item => `<li>${link(item)}</li>`).join('')}</ul>
     <ul class="nq-nav-secondary">
@@ -799,7 +799,7 @@ function renderFooter() {
   const r = NP.root(), logged = !!NP.currentUser();
   host.className = 'site-footer';
   host.innerHTML = `<div class="shell pf">
-  <div class="pf-brand"><a href="${r || "./"}" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-branca.svg" alt="Nexa Play" width="88" height="68"></a><p>Nexa Play: empresa, site e rede social. Jogue Nexa Quest dentro da plataforma.</p></div>
+  <div class="pf-brand"><a href="${r || "./"}" aria-label="Nexa Play — página inicial"><img src="${r}assets/imagens/logo-escura.svg" alt="Nexa Play" width="88" height="68"></a><p>Nexa Play: empresa, site e rede social. Jogue Nexa Quest dentro da plataforma.</p></div>
   <div><h3>Nexa Play</h3><ul><li><a href="${r || "./"}">Inicial</a></li><li><a href="${r}paginas/nexa-quest.html">Jogo Nexa Quest</a></li><li><a href="${r}paginas/sobre-nexa-play.html">Sobre</a></li></ul></div>
   <div><h3>Sua conta</h3><ul>${logged
       ? `<li><a href="${r}paginas/inicio.html">Ir para a plataforma</a></li>`
