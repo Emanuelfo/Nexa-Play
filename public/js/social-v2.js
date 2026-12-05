@@ -51,7 +51,7 @@
     const name = u.nome_exibicao || u.nome_usuario || '?';
     a.setAttribute('aria-label', `Ver perfil de ${name}`);
     const initial = name.replace(/^@/, '').charAt(0).toUpperCase();
-    const src = httpsUrl(u.avatar_url);
+    const src = safeAvatarUrl(u.avatar_url);
     if (src) {
       const img = new Image();
       img.alt = '';

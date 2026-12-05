@@ -2,6 +2,8 @@ const { QueryTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const Usuario = require("../models/Usuario");
 const logErro = require("../utils/logErro");
+const avatares = require('../../public/assets/imagens/avatares/catalogo.json');
+const avataresPermitidos = new Set(avatares.map(avatar => avatar.url));
 
 const profileMetadataSql = require('../utils/profileMetadataSql');
 const userMetadata = profileMetadataSql('u');
@@ -286,7 +288,7 @@ async function atualizarMeuPerfil(req, res) {
   let avatarUrl;
   let capaUrl;
   try {
-    avatarUrl = validarUrlImagem(corpo.avatar_url, "A foto de perfil");
+    avatarUrl = avataresPermitidos.has(corpo.avatar_url) ? corpo.avatar_url : validarUrlImagem(corpo.avatar_url, "A foto de perfil");
     capaUrl = validarUrlImagem(corpo.capa_url, "A imagem de capa");
   } catch (erro) {
     return res.status(400).json({ mensagem: erro.message, campo: erro.message.includes("foto") ? "avatar_url" : "capa_url" });

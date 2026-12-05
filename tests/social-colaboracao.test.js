@@ -97,3 +97,31 @@ test('projetos antigos funcionam sem novos campos e conteúdo inválido não é 
     assert.equal(invalid.code, 400); assert.equal(queries.length, 0);
   }
 });
+
+
+test('perfil aceita avatares do catálogo e links HTTPS, mas rejeita caminhos e protocolos não autorizados', async () => {
+  const catalog = require('../public/assets/imagens/avatares/catalogo.json');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  rows = [];
+  const body = { nome_exibicao: 'Pessoa', nome_usuario: 'pessoa', biografia: '', capa_url: null, privacidade: privacy };
+  for (const avatar of catalog) {
+    assert.ok(fs.existsSync(path.join(__dirname, '../public', avatar.url)));
+    const res = response();
+    await profile.atualizarMeuPerfil({ usuario: { id: '1' }, body: { ...body, avatar_url: avatar.url } }, res);
+    assert.equal(res.code, 200);
+    assert.equal(updates.avatar_url, avatar.url);
+  }
+  for (const value of ['https://example.com/avatar.png', null]) {
+    const res = response();
+    await profile.atualizarMeuPerfil({ usuario: { id: '1' }, body: { ...body, avatar_url: value } }, res);
+    assert.equal(res.code, 200);
+    assert.equal(updates.avatar_url, value);
+  }
+  for (const value of ['/assets/imagens/avatares/mascote-99.webp', '/assets/imagens/avatares/../logo-escura.svg', '//example.com/a.png', 'javascript:alert(1)', 'https://user:pass@example.com/a.png']) {
+    const res = response();
+    await profile.atualizarMeuPerfil({ usuario: { id: '1' }, body: { ...body, avatar_url: value } }, res);
+    assert.equal(res.code, 400);
+    assert.equal(res.body.campo, 'avatar_url');
+  }
+});

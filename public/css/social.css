@@ -4115,3 +4115,15 @@ body[data-page="inicio"] .nq-body { gap: 28px; }
 .nq-share-label input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--nq-border); border-radius: 10px; background: var(--nq-canvas); font-size: 16px; }
 .project-panel .project-empty { border: 0; background: transparent; padding: 24px 0; text-align: left; justify-items: start; }
 .project-panel .project-empty::before { display: none; }
+
+/* Galeria de mascotes no editor de perfil. */
+.profile-avatar-picker { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--nq-border); border-radius: 12px; }
+.profile-avatar-picker legend { padding: 0 6px; font-weight: 600; }
+.profile-avatar-picker > p { margin: 0 0 12px; }
+.profile-avatar-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.profile-avatar-choice { display: grid; place-items: center; padding: 4px; background: transparent; border: 3px solid transparent; border-radius: 50%; cursor: pointer; min-width: 0; aspect-ratio: 1; }
+.profile-avatar-choice img { display: block; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.profile-avatar-choice:hover, .profile-avatar-choice[aria-pressed="true"] { border-color: var(--nq-text, #172d59); }
+.profile-avatar-choice:focus-visible { outline: 3px solid var(--nq-text, #172d59); outline-offset: 3px; }
+.profile-avatar-preview-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 16px 0; }
+.profile-avatar-preview-row img { border-radius: 50%; object-fit: cover; }

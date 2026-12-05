@@ -89,9 +89,21 @@
             <input name="habilidades" type="text" maxlength="502" placeholder="Python, Godot, pixel art">
             <small>Separe por vírgulas. Até 12 habilidades, com até 40 caracteres cada. A visibilidade segue a do seu perfil.</small>
           </label>
-          <label>Foto de perfil (opcional · URL HTTPS)
-            <input name="avatar_url" type="url" inputmode="url" placeholder="https://…" autocomplete="url">
-          </label>
+          <fieldset class="profile-form-wide profile-avatar-picker">
+            <legend>Foto de perfil</legend>
+            <p>Escolha um mascote ou cole o link de uma imagem.</p>
+            <div class="profile-avatar-options" data-avatar-options aria-label="Avatares do mascote"></div>
+            <p data-avatar-catalog-status role="status"></p>
+            <input name="avatar_url" type="hidden">
+            <label>Link de imagem (opcional · HTTPS)
+              <input name="avatar_custom_url" type="url" inputmode="url" placeholder="https://…" autocomplete="url">
+            </label>
+            <div class="profile-avatar-preview-row">
+              <img data-avatar-preview alt="Prévia da foto de perfil" width="72" height="72" hidden>
+              <button type="button" class="btn btn-line" data-avatar-remove>Remover foto</button>
+            </div>
+            <small>A foto será atualizada ao salvar as alterações.</small>
+          </fieldset>
           <label>Imagem de capa (opcional · URL HTTPS)
             <input name="capa_url" type="url" inputmode="url" placeholder="https://…" autocomplete="url">
           </label>

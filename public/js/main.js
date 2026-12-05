@@ -187,7 +187,7 @@ function avatarEl(user, size = 40, tag = 'span') {
   el.style.setProperty('--s', `${size}px`);
   el.dataset.tone = avatarTone(user);
   const initial = userInitial(user);
-  const url = safeHttpsUrl(user?.avatar_url);
+  const url = safeAvatarUrl(user?.avatar_url);
   if (url) {
     const image = document.createElement('img');
     image.src = url;
@@ -1003,6 +1003,11 @@ function makeProfileAnchor(user, className) {
   return link;
 }
 
+function safeAvatarUrl(value) {
+  if (typeof value === 'string' && /^\/assets\/imagens\/avatares\/mascote-(?:0[1-9]|1[0-4])\.webp$/.test(value)) return value;
+  return safeHttpsUrl(value);
+}
+
 function safeHttpsUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
   try {
@@ -1015,7 +1020,7 @@ function safeHttpsUrl(value) {
 
 function setProfileImage(image, value) {
   if (!image) return;
-  const src = safeHttpsUrl(value);
+  const src = safeAvatarUrl(value);
   image.hidden = !src;
   if (!src) {
     image.removeAttribute('src');
@@ -1939,6 +1944,65 @@ function openRelationshipActions(profile) {
   host.append(button);
 }
 
+function updateAvatarPicker(form) {
+  const value = form.elements.namedItem('avatar_url').value;
+  setProfileImage($('[data-avatar-preview]', form), value);
+  $$('[data-avatar-choice]', form).forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.avatarChoice === value));
+  });
+}
+
+async function initAvatarPicker(form) {
+  const host = $('[data-avatar-options]', form);
+  if (!host || host.dataset.ready) return;
+  host.dataset.ready = '1';
+  const field = form.elements.namedItem('avatar_url');
+  const custom = form.elements.namedItem('avatar_custom_url');
+  custom.addEventListener('input', () => {
+    field.value = custom.value.trim();
+    updateAvatarPicker(form);
+  });
+  $('[data-avatar-remove]', form).onclick = () => {
+    field.value = custom.value = '';
+    NP.setErr(custom, '');
+    updateAvatarPicker(form);
+  };
+  const status = $('[data-avatar-catalog-status]', form);
+  status.textContent = 'Carregando mascotes…';
+  try {
+    const response = await fetch(`${NP.root()}assets/imagens/avatares/catalogo.json`);
+    if (!response.ok) throw new Error('catalog');
+    const catalog = await response.json();
+    const buttons = catalog.map(item => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'profile-avatar-choice';
+      button.dataset.avatarChoice = item.url;
+      button.setAttribute('aria-label', item.nome);
+      button.title = item.nome;
+      const img = document.createElement('img');
+      img.src = safeAvatarUrl(item.url);
+      img.alt = '';
+      img.width = img.height = 72;
+      img.loading = 'lazy';
+      button.append(img);
+      button.onclick = () => {
+        field.value = item.url;
+        custom.value = '';
+        NP.setErr(custom, '');
+        updateAvatarPicker(form);
+      };
+      return button;
+    });
+    host.replaceChildren(...buttons);
+    status.textContent = '';
+    updateAvatarPicker(form);
+  } catch {
+    delete host.dataset.ready;
+    status.textContent = 'Não foi possível carregar os mascotes. Reabra o editor para tentar novamente ou use um link de imagem.';
+  }
+}
+
 function preencherEditor(profile) {
   const form = $('#profile-edit-form');
   if (!form) return;
@@ -1946,6 +2010,8 @@ function preencherEditor(profile) {
   form.elements.namedItem('nome_usuario').value = profile.nome_usuario || '';
   form.elements.namedItem('biografia').value = profile.biografia || '';
   form.elements.namedItem('avatar_url').value = profile.avatar_url || '';
+  form.elements.namedItem('avatar_custom_url').value = profile.avatar_url?.startsWith('/assets/imagens/avatares/') ? '' : (profile.avatar_url || '');
+  updateAvatarPicker(form);
   form.elements.namedItem('capa_url').value = profile.capa_url || '';
   form.elements.namedItem('area').value = profile.area || '';
   form.elements.namedItem('habilidades').value = (profile.habilidades || []).join(', ');
@@ -1964,10 +2030,11 @@ function initProfileEditor(profile) {
   if (!form || !editor || !toggle) return;
   prepareSocialForm(form);
   preencherEditor(profile);
+  initAvatarPicker(form);
   const setOpen = open => {
     editor.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    if (open) { editor.scrollIntoView({ block: 'start' }); form.elements.namedItem('nome_exibicao').focus({ preventScroll: true }); }
+    if (open) { initAvatarPicker(form); editor.scrollIntoView({ block: 'start' }); form.elements.namedItem('nome_exibicao').focus({ preventScroll: true }); }
     else toggle.focus({ preventScroll: true });
   };
   toggle.onclick = () => setOpen(editor.hidden);
@@ -2591,7 +2658,7 @@ function friendCard(user) {
   avatarLink.className = 'friend-avatar';
   avatarLink.href = profileHref(user);
   avatarLink.setAttribute('aria-label', `Abrir perfil de ${user.nome_exibicao || user.nome_usuario}`);
-  const avatarUrl = safeHttpsUrl(user.avatar_url);
+  const avatarUrl = safeAvatarUrl(user.avatar_url);
   if (avatarUrl) {
     const image = document.createElement('img');
     image.src = avatarUrl;
@@ -3244,7 +3311,7 @@ function renderProjectDetails(project) {
     item.className = 'project-person';
     const avatar = document.createElement('span');
     avatar.className = 'project-person-avatar';
-    const avatarUrl = safeHttpsUrl(person.avatar_url);
+    const avatarUrl = safeAvatarUrl(person.avatar_url);
     if (avatarUrl) {
       const img = document.createElement('img');
       img.src = avatarUrl;
